@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zdravo! Fun Serbian Workbook for Kids</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif; background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a1c4fd 100%); min-height: 100vh; color: #333; padding: 10px; }
+  header { text-align: center; padding: 20px; background: white; border-radius: 20px; margin-bottom: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+  h1 { color: #e74c3c; font-size: 2.2em; }
+  .subtitle { color: #3498db; font-size: 1.2em; margin-top: 5px; }
+  .menu { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 15px 0; }
+  .menu button { background: #fff; border: none; padding: 12px 16px; font-size: 1em; border-radius: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: transform 0.2s; font-weight: bold; }
+  .menu button:hover { transform: scale(1.05); }
+  .menu button.active { background: #3498db; color: white; }
+  .section { display: none; background: white; border-radius: 20px; padding: 20px; margin: 10px auto; max-width: 950px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+  .section.active { display: block; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
+  .card { background: #f9f9f9; border-radius: 15px; padding: 12px; text-align: center; cursor: pointer; border: 3px solid transparent; transition: all 0.2s; box-shadow: 0 4px 8px rgba(0,0,0,0.08); }
+  .card:hover { transform: translateY(-5px); border-color: #f39c12; }
+  .card img { width: 120px; height: 120px; object-fit: contain; border-radius: 10px; background: #fff; }
+  .card .english { font-size: 1.2em; font-weight: bold; color: #2c3e50; margin: 8px 0; }
+  .card .serbian { font-size: 1.3em; color: #e74c3c; font-weight: bold; display: none; }
+  .card .cyrillic { font-size: 1em; color: #8e44ad; display: none; }
+  .card.revealed .serbian, .card.revealed .cyrillic { display: block; }
+  .card.revealed .english { color: #27ae60; }
+  .activity-box { background: #fff8e1; border: 3px dashed #f39c12; border-radius: 15px; padding: 15px; margin: 20px 0; }
+  .matching-container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 15px; }
+  .match-pics, .match-words { display: flex; flex-direction: column; gap: 10px; min-width: 180px; }
+  .match-item { padding: 12px; background: #ecf0f1; border-radius: 12px; cursor: pointer; text-align: center; border: 3px solid transparent; font-size: 1.1em; transition: all 0.2s; }
+  .match-item.selected { border-color: #3498db; background: #d6eaf8; }
+  .match-item.correct { border-color: #2ecc71; background: #d5f5e3; }
+  .match-item.wrong { border-color: #e74c3c; background: #fadbd8; }
+  .quiz-area { text-align: center; margin-top: 20px; }
+  .quiz-question { font-size: 1.5em; margin: 15px 0; }
+  .quiz-options button { display: block; width: 80%; max-width: 320px; margin: 10px auto; padding: 12px; font-size: 1.2em; border-radius: 12px; border: none; background: #ecf0f1; cursor: pointer; }
+  .correct { background: #2ecc71 !important; color: white; }
+  .wrong { background: #e74c3c !important; color: white; }
+  .score { font-size: 1.3em; margin: 15px 0; color: #2980b9; }
+  .page-note { background: #e8f4fc; padding: 10px; border-radius: 10px; margin: 10px 0; font-style: italic; }
+  footer { text-align: center; margin-top: 20px; color: white; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<header><h1>🌟 Zdravo! Serbian Workbook 🌟</h1><p class="subtitle">Learn Serbian from English — fun cartoons, matching, and practice!</p><div style="color:#f1c40f; font-size:1.5em;">⭐ ⭐ ⭐</div></header>
+<div class="menu" id="menu">
+  <button onclick="showSection('home')" class="active">🏠 Home</button><button onclick="showSection('greetings')">👋 Greetings</button><button onclick="showSection('numbers')">🔢 Numbers</button><button onclick="showSection('colors')">🎨 Colors</button><button onclick="showSection('animals')">🐱 Animals</button><button onclick="showSection('food')">🍎 Food</button><button onclick="showSection('family')">👨‍👩‍👧 Family</button><button onclick="showSection('body')">🦴 Body</button><button onclick="showSection('clothes')">👕 Clothes</button><button onclick="showSection('nature')">🌳 Nature</button><button onclick="showSection('matching')">🔗 Matching</button><button onclick="showSection('quiz')">🎮 Quiz</button>
+</div>
+<div id="home" class="section active"><h2>Welcome to your Serbian Workbook!</h2><div class="page-note">This is like a real workbook. Explore lessons, then practice with the Matching activity and Quiz.</div><p style="font-size:1.2em; margin:15px 0;">Tap any card in the lessons to reveal the Serbian word (Latin + Cyrillic). Then try the <strong>Matching</strong> game to connect pictures with words!</p><div style="text-align:center;"><img src="images/kids.jpg" alt="Kids" style="max-width:250px; border-radius:15px;"></div><p style="margin-top:15px; text-align:center;">Start with Greetings or jump into Animals and Food!</p></div>
+<div id="greetings" class="section"><h2>👋 Page 1: Greetings &amp; Basics</h2><div class="page-note">Learn these first — you will use them every day!</div><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">👋</div><div class="english">Hello / Hi</div><div class="serbian">Zdravo</div><div class="cyrillic">Здраво</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🙏</div><div class="english">Thank you</div><div class="serbian">Hvala</div><div class="cyrillic">Хвала</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">✅</div><div class="english">Yes</div><div class="serbian">Da</div><div class="cyrillic">Да</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">❌</div><div class="english">No</div><div class="serbian">Ne</div><div class="cyrillic">Не</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">😊</div><div class="english">Good / Fine</div><div class="serbian">Dobro</div><div class="cyrillic">Добро</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🙋</div><div class="english">Please</div><div class="serbian">Molim</div><div class="cyrillic">Молим</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🌅</div><div class="english">Good morning</div><div class="serbian">Dobro jutro</div><div class="cyrillic">Добро јутро</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🌙</div><div class="english">Good night</div><div class="serbian">Laku noć</div><div class="cyrillic">Лаку ноћ</div></div>
+</div></div>
+<div id="numbers" class="section"><h2>🔢 Page 2: Numbers 1–10</h2><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">1️⃣</div><div class="english">One</div><div class="serbian">Jedan</div><div class="cyrillic">Један</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">2️⃣</div><div class="english">Two</div><div class="serbian">Dva</div><div class="cyrillic">Два</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">3️⃣</div><div class="english">Three</div><div class="serbian">Tri</div><div class="cyrillic">Три</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">4️⃣</div><div class="english">Four</div><div class="serbian">Četiri</div><div class="cyrillic">Четири</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">5️⃣</div><div class="english">Five</div><div class="serbian">Pet</div><div class="cyrillic">Пет</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">6️⃣</div><div class="english">Six</div><div class="serbian">Šest</div><div class="cyrillic">Шест</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">7️⃣</div><div class="english">Seven</div><div class="serbian">Sedam</div><div class="cyrillic">Седам</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">8️⃣</div><div class="english">Eight</div><div class="serbian">Osam</div><div class="cyrillic">Осам</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">9️⃣</div><div class="english">Nine</div><div class="serbian">Devet</div><div class="cyrillic">Девет</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🔟</div><div class="english">Ten</div><div class="serbian">Deset</div><div class="cyrillic">Десет</div></div>
+</div></div>
+<div id="colors" class="section"><h2>🎨 Page 3: Colors</h2><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><div style="width:100px;height:100px;background:#e74c3c;border-radius:50%;margin:0 auto;"></div><div class="english">Red</div><div class="serbian">Crveno</div><div class="cyrillic">Црвено</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="width:100px;height:100px;background:#3498db;border-radius:50%;margin:0 auto;"></div><div class="english">Blue</div><div class="serbian">Plavo</div><div class="cyrillic">Плаво</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="width:100px;height:100px;background:#f1c40f;border-radius:50%;margin:0 auto;"></div><div class="english">Yellow</div><div class="serbian">Žuto</div><div class="cyrillic">Жуто</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="width:100px;height:100px;background:#2ecc71;border-radius:50%;margin:0 auto;"></div><div class="english">Green</div><div class="serbian">Zeleno</div><div class="cyrillic">Зелено</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="width:100px;height:100px;background:#e67e22;border-radius:50%;margin:0 auto;"></div><div class="english">Orange</div><div class="serbian">Narandžasto</div><div class="cyrillic">Наранџасто</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="width:100px;height:100px;background:#9b59b6;border-radius:50%;margin:0 auto;"></div><div class="english">Purple</div><div class="serbian">Ljubičasto</div><div class="cyrillic">Љубичасто</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="width:100px;height:100px;background:#000;border-radius:50%;margin:0 auto;"></div><div class="english">Black</div><div class="serbian">Crno</div><div class="cyrillic">Црно</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="width:100px;height:100px;background:#fff;border:2px solid #ccc;border-radius:50%;margin:0 auto;"></div><div class="english">White</div><div class="serbian">Belo</div><div class="cyrillic">Бело</div></div>
+</div></div>
+<div id="animals" class="section"><h2>🐱 Page 4: Animals</h2><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><img src="images/cat.jpg" alt="Cat"><div class="english">Cat</div><div class="serbian">Mačka</div><div class="cyrillic">Мачка</div></div><div class="card" onclick="this.classList.toggle('revealed')"><img src="images/dog.jpg" alt="Dog"><div class="english">Dog</div><div class="serbian">Pas</div><div class="cyrillic">Пас</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🐦</div><div class="english">Bird</div><div class="serbian">Ptica</div><div class="cyrillic">Птица</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🐟</div><div class="english">Fish</div><div class="serbian">Riba</div><div class="cyrillic">Риба</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🐻</div><div class="english">Bear</div><div class="serbian">Medved</div><div class="cyrillic">Медвед</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🐰</div><div class="english">Rabbit</div><div class="serbian">Zec</div><div class="cyrillic">Зец</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🐮</div><div class="english">Cow</div><div class="serbian">Krava</div><div class="cyrillic">Крава</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🐴</div><div class="english">Horse</div><div class="serbian">Konj</div><div class="cyrillic">Коњ</div></div>
+</div></div>
+<div id="food" class="section"><h2>🍎 Page 5: Food &amp; Drink</h2><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><img src="images/apple.jpg" alt="Apple"><div class="english">Apple</div><div class="serbian">Jabuka</div><div class="cyrillic">Јабука</div></div><div class="card" onclick="this.classList.toggle('revealed')"><img src="images/banana.jpg" alt="Banana"><div class="english">Banana</div><div class="serbian">Banana</div><div class="cyrillic">Банана</div></div><div class="card" onclick="this.classList.toggle('revealed')"><img src="images/water.jpg" alt="Water"><div class="english">Water</div><div class="serbian">Voda</div><div class="cyrillic">Вода</div></div><div class="card" onclick="this.classList.toggle('revealed')"><img src="images/milk.jpg" alt="Milk"><div class="english">Milk</div><div class="serbian">Mleko</div><div class="cyrillic">Млеко</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🍞</div><div class="english">Bread</div><div class="serbian">Hleb</div><div class="cyrillic">Хлеб</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🧀</div><div class="english">Cheese</div><div class="serbian">Sir</div><div class="cyrillic">Сир</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:70px;">🥚</div><div class="english">Egg</div><div class="serbian">Jaje</div><div class="cyrillic">Јаје</div></div><div class="card" onclick="this.classList.toggle('revealed')"><img src="images/sun.jpg" alt="Sun"><div class="english">Sun</div><div class="serbian">Sunce</div><div class="cyrillic">Сунце</div></div>
+</div></div>
+<div id="family" class="section"><h2>👨‍👩‍👧 Page 6: Family</h2><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><img src="images/family.jpg" alt="Family"><div class="english">Mom</div><div class="serbian">Mama</div><div class="cyrillic">Мама</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👨</div><div class="english">Dad</div><div class="serbian">Tata</div><div class="cyrillic">Тата</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👵</div><div class="english">Grandma</div><div class="serbian">Baka</div><div class="cyrillic">Бака</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👴</div><div class="english">Grandpa</div><div class="serbian">Deda</div><div class="cyrillic">Деда</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👦</div><div class="english">Brother</div><div class="serbian">Brat</div><div class="cyrillic">Брат</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👧</div><div class="english">Sister</div><div class="serbian">Sestra</div><div class="cyrillic">Сестра</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👶</div><div class="english">Baby</div><div class="serbian">Beba</div><div class="cyrillic">Беба</div></div>
+</div></div>
+<div id="body" class="section"><h2>🦴 Page 7: Body Parts</h2><div style="text-align:center;"><img src="images/body.jpg" alt="Body" style="max-width:200px; border-radius:10px;"></div><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👁️</div><div class="english">Eye</div><div class="serbian">Oko</div><div class="cyrillic">Око</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👂</div><div class="english">Ear</div><div class="serbian">Uho</div><div class="cyrillic">Ухо</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👃</div><div class="english">Nose</div><div class="serbian">Nos</div><div class="cyrillic">Нос</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👄</div><div class="english">Mouth</div><div class="serbian">Usta</div><div class="cyrillic">Уста</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">✋</div><div class="english">Hand</div><div class="serbian">Ruka</div><div class="cyrillic">Рука</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🦶</div><div class="english">Foot</div><div class="serbian">Stopalo</div><div class="cyrillic">Стопало</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🧠</div><div class="english">Head</div><div class="serbian">Glava</div><div class="cyrillic">Глава</div></div>
+</div></div>
+<div id="clothes" class="section"><h2>👕 Page 8: Clothes</h2><div style="text-align:center;"><img src="images/clothes.jpg" alt="Clothes" style="max-width:200px; border-radius:10px;"></div><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👕</div><div class="english">Shirt</div><div class="serbian">Majica</div><div class="cyrillic">Мајица</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👖</div><div class="english">Pants</div><div class="serbian">Pantalone</div><div class="cyrillic">Панталоне</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👗</div><div class="english">Dress</div><div class="serbian">Haljina</div><div class="cyrillic">Хаљина</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">👟</div><div class="english">Shoes</div><div class="serbian">Cipele</div><div class="cyrillic">Ципеле</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🧦</div><div class="english">Socks</div><div class="serbian">Čarape</div><div class="cyrillic">Чарапе</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🧥</div><div class="english">Jacket</div><div class="serbian">Jakna</div><div class="cyrillic">Јакна</div></div>
+</div></div>
+<div id="nature" class="section"><h2>🌳 Page 9: Nature &amp; Home</h2><div style="text-align:center;"><img src="images/nature.jpg" alt="Nature" style="max-width:200px; border-radius:10px;"></div><div class="cards">
+<div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🏠</div><div class="english">House</div><div class="serbian">Kuća</div><div class="cyrillic">Кућа</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🌳</div><div class="english">Tree</div><div class="serbian">Drvo</div><div class="cyrillic">Дрво</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🌸</div><div class="english">Flower</div><div class="serbian">Cvet</div><div class="cyrillic">Цвет</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">☀️</div><div class="english">Sun</div><div class="serbian">Sunce</div><div class="cyrillic">Сунце</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">🌙</div><div class="english">Moon</div><div class="serbian">Mesec</div><div class="cyrillic">Месец</div></div><div class="card" onclick="this.classList.toggle('revealed')"><div style="font-size:60px;">⭐</div><div class="english">Star</div><div class="serbian">Zvezda</div><div class="cyrillic">Звезда</div></div>
+</div></div>
+<div id="matching" class="section"><h2>🔗 Workbook Activity: Matching</h2><div class="activity-box"><strong>How to play:</strong> Click a picture, then click the matching Serbian word. Get them all correct!</div><div id="matchScore" style="text-align:center; font-size:1.3em; margin:10px 0; color:#2980b9;">Matches: 0 / 6</div><div class="matching-container"><div class="match-pics" id="matchPics"></div><div class="match-words" id="matchWords"></div></div><div style="text-align:center; margin-top:20px;"><button onclick="startMatching()" style="padding:12px 25px; font-size:1.2em; background:#e67e22; color:white; border:none; border-radius:12px; cursor:pointer;">New Matching Game</button></div></div>
+<div id="quiz" class="section"><h2>🎮 Page 10: Big Quiz!</h2><p>Test everything you learned!</p><div class="quiz-area"><div class="quiz-question" id="quizQuestion">Loading...</div><div class="quiz-options" id="quizOptions"></div><div class="score" id="score">Score: 0</div><button onclick="nextQuestion()" style="padding:12px 25px; font-size:1.2em; background:#3498db; color:white; border:none; border-radius:12px; cursor:pointer; margin-top:10px;">Next Question</button></div></div>
+<footer>Made with ❤️ for little learners • Open index.html in any browser • Works offline!</footer>
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (event && event.target) event.target.classList.add('active');
+  if (id === 'matching') startMatching();
+  if (id === 'quiz') startQuiz();
+}
+const matchPairs = [
+  { pic: "🐱", word: "Mačka", eng: "Cat" }, { pic: "🐶", word: "Pas", eng: "Dog" }, { pic: "🍎", word: "Jabuka", eng: "Apple" }, { pic: "💧", word: "Voda", eng: "Water" }, { pic: "☀️", word: "Sunce", eng: "Sun" }, { pic: "👋", word: "Zdravo", eng: "Hello" }
+];
+let selectedPic = null, selectedWord = null, matches = 0;
+function startMatching() {
+  matches = 0;
+  document.getElementById('matchScore').textContent = "Matches: 0 / 6";
+  const picsDiv = document.getElementById('matchPics'), wordsDiv = document.getElementById('matchWords');
+  picsDiv.innerHTML = "<h3>Pictures</h3>"; wordsDiv.innerHTML = "<h3>Serbian Words</h3>";
+  const shuffledPics = [...matchPairs].sort(() => Math.random() - 0.5), shuffledWords = [...matchPairs].sort(() => Math.random() - 0.5);
+  shuffledPics.forEach(p => { const div = document.createElement('div'); div.className = "match-item"; div.innerHTML = p.pic + "<br><small>" + p.eng + "</small>"; div.dataset.word = p.word; div.onclick = () => selectPic(div); picsDiv.appendChild(div); });
+  shuffledWords.forEach(p => { const div = document.createElement('div'); div.className = "match-item"; div.textContent = p.word; div.dataset.word = p.word; div.onclick = () => selectWord(div); wordsDiv.appendChild(div); });
+}
+function selectPic(el) { document.querySelectorAll('.match-pics .match-item').forEach(i => i.classList.remove('selected')); el.classList.add('selected'); selectedPic = el; checkMatch(); }
+function selectWord(el) { document.querySelectorAll('.match-words .match-item').forEach(i => i.classList.remove('selected')); el.classList.add('selected'); selectedWord = el; checkMatch(); }
+function checkMatch() {
+  if (selectedPic && selectedWord) {
+    if (selectedPic.dataset.word === selectedWord.dataset.word) {
+      selectedPic.classList.add('correct'); selectedWord.classList.add('correct'); selectedPic.onclick = null; selectedWord.onclick = null; matches++;
+      document.getElementById('matchScore').textContent = "Matches: " + matches + " / 6";
+      if (matches === 6) document.getElementById('matchScore').textContent = "🎉 Perfect! All matched!";
+    } else {
+      selectedPic.classList.add('wrong'); selectedWord.classList.add('wrong');
+      setTimeout(() => { selectedPic.classList.remove('wrong', 'selected'); selectedWord.classList.remove('wrong', 'selected'); }, 600);
+    }
+    selectedPic = null; selectedWord = null;
+  }
+}
+const quizData = [
+  { q: "What is 'Hello' in Serbian?", options: ["Zdravo", "Hvala", "Da", "Pas"], answer: "Zdravo" },
+  { q: "What is 'Cat' in Serbian?", options: ["Pas", "Mačka", "Riba", "Zec"], answer: "Mačka" },
+  { q: "What is 'Water' in Serbian?", options: ["Mleko", "Jabuka", "Voda", "Hleb"], answer: "Voda" },
+  { q: "What is 'One' in Serbian?", options: ["Dva", "Jedan", "Tri", "Pet"], answer: "Jedan" },
+  { q: "What is 'Red' in Serbian?", options: ["Plavo", "Zeleno", "Crveno", "Žuto"], answer: "Crveno" },
+  { q: "What is 'Mom' in Serbian?", options: ["Tata", "Mama", "Baka", "Brat"], answer: "Mama" },
+  { q: "What is 'Apple' in Serbian?", options: ["Banana", "Jabuka", "Voda", "Sunce"], answer: "Jabuka" },
+  { q: "What is 'Dog' in Serbian?", options: ["Mačka", "Pas", "Ptica", "Medved"], answer: "Pas" },
+  { q: "What is 'Hand' in Serbian?", options: ["Noga", "Ruka", "Oko", "Glava"], answer: "Ruka" },
+  { q: "What is 'House' in Serbian?", options: ["Drvo", "Kuća", "Cvet", "Sunce"], answer: "Kuća" },
+  { q: "What is 'Thank you' in Serbian?", options: ["Molim", "Hvala", "Dobro", "Zdravo"], answer: "Hvala" },
+  { q: "What is 'Bird' in Serbian?", options: ["Riba", "Ptica", "Pas", "Zec"], answer: "Ptica" }
+];
+let currentQ = 0, score = 0;
+function startQuiz() { currentQ = 0; score = 0; document.getElementById('score').textContent = "Score: 0"; showQuestion(); }
+function showQuestion() {
+  if (currentQ >= quizData.length) { document.getElementById('quizQuestion').textContent = "🎉 Amazing! You finished the quiz!"; document.getElementById('quizOptions').innerHTML = "<p>Your score: " + score + " / " + quizData.length + "</p>"; return; }
+  const q = quizData[currentQ]; document.getElementById('quizQuestion').textContent = q.q; const opts = document.getElementById('quizOptions'); opts.innerHTML = "";
+  q.options.forEach(opt => { const btn = document.createElement('button'); btn.textContent = opt; btn.onclick = () => checkAnswer(opt, q.answer, btn); opts.appendChild(btn); });
+}
+function checkAnswer(selected, correct, btn) {
+  const buttons = document.querySelectorAll('#quizOptions button'); buttons.forEach(b => b.disabled = true);
+  if (selected === correct) { btn.classList.add('correct'); score++; document.getElementById('score').textContent = "Score: " + score; }
+  else { btn.classList.add('wrong'); buttons.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); }); }
+}
+function nextQuestion() { currentQ++; showQuestion(); }
+</script>
+</body>
+</html>
